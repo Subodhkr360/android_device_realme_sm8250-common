@@ -1,0 +1,29 @@
+# ADPF applies per-thread uclamp through sched_setattr
+typeattribute hal_power_default mlstrustedsubject;
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default appdomain:process { getsched setsched };
+allow hal_power_default {
+    surfaceflinger
+    system_server
+    hal_graphics_composer_default
+}:process { getsched setsched };
+
+# Allow reading /proc/PID/cgroup for ADPF session tracking
+r_dir_file(hal_power_default, appdomain)
+r_dir_file(hal_power_default, surfaceflinger)
+r_dir_file(hal_power_default, system_server)
+
+# Scheduler, devfreq, GPU, and LPM nodes used by powerhint.json
+allow hal_power_default proc_sched:file rw_file_perms;
+allow hal_power_default proc_stat:file r_file_perms;
+allow hal_power_default {
+    vendor_sysfs_devfreq
+    vendor_sysfs_kgsl
+    vendor_sysfs_msm_power
+}:dir search;
+allow hal_power_default {
+    vendor_sysfs_devfreq
+    vendor_sysfs_kgsl
+    vendor_sysfs_msm_power
+}:{ file lnk_file } rw_file_perms;
+r_dir_file(hal_power_default, input_device)
