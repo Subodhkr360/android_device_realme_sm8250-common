@@ -8,10 +8,11 @@ allow hal_power_default {
     hal_graphics_composer_default
 }:process { getsched setsched };
 
-# Allow reading /proc/PID/cgroup for ADPF session tracking
+# Allow reading /proc/PID/cgroup and cgroup2 subtree_control for ADPF session tracking
 r_dir_file(hal_power_default, appdomain)
 r_dir_file(hal_power_default, surfaceflinger)
 r_dir_file(hal_power_default, system_server)
+allow hal_power_default cgroup_v2:file r_file_perms;
 
 # Scheduler, devfreq, GPU, and LPM nodes used by powerhint.json
 allow hal_power_default proc_sched:file rw_file_perms;
