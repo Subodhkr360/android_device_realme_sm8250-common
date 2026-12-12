@@ -1497,3 +1497,9 @@ odm/firmware/aw8697_haptic_166.bin
 odm/firmware/aw8697_haptic_168.bin
 odm/firmware/aw8697_haptic_172.bin
 odm/firmware/aw8697_haptic_174.bin
+odm/lib64/libarc_sateis.so
+odm/lib64/libarc_sateis_custom.so
+odm/lib64/libtriplecam_image_optical_zoom.so
+odm/lib64/libtriplecam_optical_zoom_control.so
+odm/lib64/libtriplecam_optical_zoom_vs.so
+odm/lib64/libtriplecam_video_optical_zoom.so
