@@ -1503,3 +1503,5 @@ odm/lib64/libtriplecam_image_optical_zoom.so
 odm/lib64/libtriplecam_optical_zoom_control.so
 odm/lib64/libtriplecam_optical_zoom_vs.so
 odm/lib64/libtriplecam_video_optical_zoom.so
+odm/lib64/libexif-jpeg-aps.so
+odm/lib/rfsa/adsp/hta_lib/libhta_dsp_skel.so
